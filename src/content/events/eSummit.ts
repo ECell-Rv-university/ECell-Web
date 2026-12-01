@@ -1,5 +1,6 @@
+import { getCloudinaryUrl } from "@/src/lib/cloudinary";
 import type { EventDetailData } from "./types";
-import argonyx from "@/src/assets/events/argonyx-hackathon/Esummit.webp";
+const argonyx = getCloudinaryUrl("events/argonyx-hackathon/Esummit");
 
 export const eSummitEvent: EventDetailData = {
   slug: "e-summit",

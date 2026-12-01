@@ -1,20 +1,20 @@
-import { StaticImageData } from "next/image";
-import VicePresident from "@/src/assets/team/vice-president.webp";
-import HeadTech from "@/src/assets/team/head-tech.webp";
-import HeadDesign from "@/src/assets/team/head-design.webp";
-import HeadDocumentation from "@/src/assets/team/head-documentation.webp";
-import Advisory from "@/src/assets/team/advisory.webp";
-import AdvisoryHead from "@/src/assets/team/advisory-head.webp";
-import DirectorPr from "@/src/assets/team/director-pr.webp";
-import PrExecutive from "@/src/assets/team/pr-executive.webp";
-import PrLead from "@/src/assets/team/pr-lead.webp";
+import { getCloudinaryUrl } from "@/src/lib/cloudinary";
+const VicePresident = getCloudinaryUrl("team/vice-president");
+const HeadTech = getCloudinaryUrl("team/head-tech");
+const HeadDesign = getCloudinaryUrl("team/head-design");
+const HeadDocumentation = getCloudinaryUrl("team/head-documentation");
+const Advisory = getCloudinaryUrl("team/advisory");
+const AdvisoryHead = getCloudinaryUrl("team/advisory-head");
+const DirectorPr = getCloudinaryUrl("team/director-pr");
+const PrExecutive = getCloudinaryUrl("team/pr-executive");
+const PrLead = getCloudinaryUrl("team/pr-lead");
 
 export interface TeamMember {
   id: string;
   name: string;
   role: string;
   description: string;
-  image: StaticImageData | string;
+  image: string;
   imagePosition?: string;
   directoryImagePosition?: string;
   linkedin: string;

@@ -1,9 +1,10 @@
+import { getCloudinaryUrl } from "@/src/lib/cloudinary";
 import type { EventDetailData } from "./types";
 // Official Argonyx '26 poster.
-import argonyx26Poster from "@/src/assets/events/argonyx-26/poster.webp";
-import winnerPhoto from "@/src/assets/events/argonyx-26/winners/winner.webp";
-import runnerUpPhoto from "@/src/assets/events/argonyx-26/winners/first-runner-up.webp";
-import secondRunnerUpPhoto from "@/src/assets/events/argonyx-26/winners/second-runner-up.webp";
+const argonyx26Poster = getCloudinaryUrl("events/argonyx-26/poster");
+const winnerPhoto = getCloudinaryUrl("events/argonyx-26/winners/winner");
+const runnerUpPhoto = getCloudinaryUrl("events/argonyx-26/winners/first-runner-up");
+const secondRunnerUpPhoto = getCloudinaryUrl("events/argonyx-26/winners/second-runner-up");
 
 export const argonyx26Event: EventDetailData = {
   slug: "argonyx-26",

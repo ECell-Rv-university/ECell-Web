@@ -1,10 +1,11 @@
 "use client";
+import { getCloudinaryUrl } from "@/src/lib/cloudinary";
 import React, { useEffect, useRef } from "react";
 import { gsap } from "@/src/utils/gsapSetup";
 // The "Explore all events" card shows the latest event poster.
-import moreEvents from "@/src/assets/events/hacktoberfest-26/poster.png";
-import desktopTeamBg from "@/src/assets/home/events-background-desktop.webp";
-import mobileTeamBg from "@/src/assets/home/events-background-mobile.webp";
+const moreEvents = getCloudinaryUrl("events/hacktoberfest-26/poster");
+const desktopTeamBg = getCloudinaryUrl("home/events-background-desktop");
+const mobileTeamBg = getCloudinaryUrl("home/events-background-mobile");
 import {
   EVENTS,
   formatEventDays,

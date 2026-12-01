@@ -61,9 +61,7 @@ export default function EventHero({ event }: { event: EventDetailData }): React.
           <div
             className="event-card__media"
             style={
-              event.imageIsPoster
-                ? { aspectRatio: `${event.image.width} / ${event.image.height}` }
-                : undefined
+              event.imageIsPoster && typeof event.image !== "string" ? { aspectRatio: `${event.image.width} / ${event.image.height}` } : undefined
             }
           >
             <Image
