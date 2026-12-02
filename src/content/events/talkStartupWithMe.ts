@@ -1,5 +1,6 @@
+import { getCloudinaryUrl } from "@/src/lib/cloudinary";
 import type { EventDetailData } from "./types";
-import talkStartupPoster from "@/src/assets/events/talk-startup-with-me/TechStartUpToMe.jpg";
+const talkStartupPoster = getCloudinaryUrl("events/talk-startup-with-me/TechStartUpToMe");
 
 export const talkStartupWithMeEvent: EventDetailData = {
   slug: "talk-startup-with-me",

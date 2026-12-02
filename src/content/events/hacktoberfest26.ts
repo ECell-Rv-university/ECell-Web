@@ -1,8 +1,9 @@
+import { getCloudinaryUrl } from "@/src/lib/cloudinary";
 import type { EventDetailData } from "./types";
-import hacktoberPoster from "@/src/assets/events/hacktoberfest-26/poster.png";
-import winnerPhoto from "@/src/assets/events/hacktoberfest-26/winners/2nd_runner_up.jpeg";
-import runnerUpPhoto from "@/src/assets/events/hacktoberfest-26/winners/1st_runner_up.jpeg";
-import secondRunnerUpPhoto from "@/src/assets/events/hacktoberfest-26/winners/winner.jpeg";
+const hacktoberPoster = getCloudinaryUrl("events/hacktoberfest-26/poster");
+const winnerPhoto = getCloudinaryUrl("events/hacktoberfest-26/winners/2nd_runner_up");
+const runnerUpPhoto = getCloudinaryUrl("events/hacktoberfest-26/winners/1st_runner_up");
+const secondRunnerUpPhoto = getCloudinaryUrl("events/hacktoberfest-26/winners/winner");
 
 
 export const hacktoberfest26Event: EventDetailData = {

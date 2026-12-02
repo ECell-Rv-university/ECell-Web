@@ -34,7 +34,10 @@ describe("SEO routes", () => {
     for (const entry of entries) {
       expect(entry.lastModified).toBeInstanceOf(Date);
       for (const image of entry.images ?? []) {
-        expect(image.startsWith(`${SITE_URL}/`)).toBe(true);
+        expect(
+          image.startsWith(`${SITE_URL}/`) ||
+            image.startsWith("https://res.cloudinary.com/"),
+        ).toBe(true);
         expect(image).not.toMatch(/\s/);
       }
       expect(new Set(entry.images).size).toBe(entry.images?.length ?? 0);

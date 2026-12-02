@@ -1,23 +1,24 @@
 "use client";
+import Image from "next/image";
+import { getCloudinaryUrl } from "@/src/lib/cloudinary";
 
-import Image, { type StaticImageData } from "next/image";
-import finastraLogo from "@/src/assets/speaker-logo/finstra.webp";
-import healthCommunityLogo from "@/src/assets/speaker-logo/health.webp";
-import googleLogo from "@/src/assets/speaker-logo/google-back.webp";
-import jpMorganLogo from "@/src/assets/speaker-logo/jpmorgenchae.webp";
-import magnaLogo from "@/src/assets/speaker-logo/magna.webp";
-import morganStanleyLogo from "@/src/assets/speaker-logo/Morgan-Stanley.webp";
-import nasscomLogo from "@/src/assets/speaker-logo/nasscom.webp";
-import noidaLogo from "@/src/assets/speaker-logo/nokia.webp";
-import oracleLogo from "@/src/assets/speaker-logo/oracle.webp";
-import ratchLogo from "@/src/assets/speaker-logo/ratch-ai.webp";
-import stealthLogo from "@/src/assets/speaker-logo/stealth-Photoroom.webp";
-import edockLogo from "@/src/assets/speaker-logo/edock.webp";
-import wandLogo from "@/src/assets/speaker-logo/wand.webp";
-import flipkartLogo from "@/src/assets/speaker-logo/flipkart.webp";
-import githubLogo from "@/src/assets/speaker-logo/github.webp";
-import goldmanSachsLogo from "@/src/assets/speaker-logo/goldman-sachs.webp";
-import walmartLogo from "@/src/assets/speaker-logo/walmart.webp";
+const finastraLogo = getCloudinaryUrl("speaker-logo/finstra");
+const healthCommunityLogo = getCloudinaryUrl("speaker-logo/health");
+const googleLogo = getCloudinaryUrl("speaker-logo/google-back");
+const jpMorganLogo = getCloudinaryUrl("speaker-logo/jpmorgenchae");
+const magnaLogo = getCloudinaryUrl("speaker-logo/magna");
+const morganStanleyLogo = getCloudinaryUrl("speaker-logo/Morgan-Stanley");
+const nasscomLogo = getCloudinaryUrl("speaker-logo/nasscom");
+const noidaLogo = getCloudinaryUrl("speaker-logo/nokia");
+const oracleLogo = getCloudinaryUrl("speaker-logo/oracle");
+const ratchLogo = getCloudinaryUrl("speaker-logo/ratch-ai");
+const stealthLogo = getCloudinaryUrl("speaker-logo/stealth-Photoroom");
+const edockLogo = getCloudinaryUrl("speaker-logo/edock");
+const wandLogo = getCloudinaryUrl("speaker-logo/wand");
+const flipkartLogo = getCloudinaryUrl("speaker-logo/flipkart");
+const githubLogo = getCloudinaryUrl("speaker-logo/github");
+const goldmanSachsLogo = getCloudinaryUrl("speaker-logo/goldman-sachs");
+const walmartLogo = getCloudinaryUrl("speaker-logo/walmart");
 import { useEffect, useRef, type ReactElement } from "react";
 import { PREVIOUS_SPEAKERS } from "@/src/content/speakers";
 import { gsap, SplitText } from "@/src/utils/gsapSetup";
@@ -26,7 +27,7 @@ import "./styles/Speakers.css";
 
 export type { Speaker } from "@/src/content/speakers";
 
-const SPEAKER_LOGOS: Record<string, StaticImageData> = {
+const SPEAKER_LOGOS: Record<string, string> = {
   "Aditya Goyal": googleLogo,
   "Akhila Nandakumar": jpMorganLogo,
   "Himangshu Shekhar Jha": morganStanleyLogo,

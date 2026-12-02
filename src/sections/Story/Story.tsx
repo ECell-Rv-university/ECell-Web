@@ -4,7 +4,8 @@ import Image from "next/image";
 import { gsap } from "@/src/utils/gsapSetup";
 import { refreshScroll } from "@/src/utils/lenis";
 
-import storyBackground from "@/src/assets/home/story-background.webp";
+import { getCloudinaryUrl } from "@/src/lib/cloudinary";
+const storyBackground = getCloudinaryUrl("home/story-background");
 import CosmicSectionBackdrop from "@/src/components/Cosmic/CosmicSectionBackdrop";
 import "./Story.css";
 

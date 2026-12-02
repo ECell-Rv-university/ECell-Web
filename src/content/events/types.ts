@@ -20,7 +20,7 @@ export interface WinnerItem {
   projectTitle: string;
   description?: string;
   photoCaption?: string;
-  photo?: StaticImageData;
+  photo?: StaticImageData | string | string | string;
 }
 
 export interface GallerySpace {
@@ -56,7 +56,7 @@ export interface EventDetailData {
   slug: string;
   title: string;
   isCompleted?: boolean;
-  image: StaticImageData;
+  image: StaticImageData | string | string;
   /** The image is a designed poster: show it whole at its own proportions
    *  instead of cropping it to the photo frame. */
   imageIsPoster?: boolean;
@@ -134,9 +134,9 @@ export interface EventSummary {
   /** One or two sentences for event cards. */
   summary: string;
   /** Photo used on cards and in previews. */
-  image: StaticImageData;
+  image: StaticImageData | string | string;
   /** Designed poster, shown whole (never cropped) where cards support it. */
-  poster?: StaticImageData;
+  poster?: StaticImageData | string | string | string;
   /** Other slugs that should resolve to this event, e.g. common misspellings. */
   aliases?: string[];
   detail?: EventDetailData;

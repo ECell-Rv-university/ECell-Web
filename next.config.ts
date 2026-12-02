@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
       new URL("https://cdn.simpleicons.org/**"),
       new URL("https://bookface-images.s3.amazonaws.com/small_logos/**"),
       new URL("https://upload.wikimedia.org/wikipedia/commons/**"),
+      new URL("https://res.cloudinary.com/**"),
     ],
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",

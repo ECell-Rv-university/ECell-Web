@@ -20,7 +20,7 @@ export interface EventItem {
   type: EventCategory;
   title: string;
   description: string;
-  image: StaticImageData;
+  image: StaticImageData | string;
   /** Portrait poster: shown whole inside the box over a blurred copy of itself, never cropped. */
   imageIsPoster?: boolean;
   status: "UPCOMING" | "ARCHIVE";
