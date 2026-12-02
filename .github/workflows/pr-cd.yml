@@ -11,8 +11,11 @@ on:
 
 permissions:
   contents: read
-  deployments: write
   pull-requests: write
+
+concurrency:
+  group: preview-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 env:
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -21,45 +24,22 @@ env:
 jobs:
   preview:
     name: Preview Deployment
+    # Fork PRs do not have access to repository secrets.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: Preview
+      url: ${{ steps.vercel.outputs.url }}
 
     steps:
-      - name: Create GitHub deployment
-        id: deployment
-        uses: actions/github-script@v8
-        with:
-          script: |
-            const deployment = await github.rest.repos.createDeployment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: context.payload.pull_request.head.sha,
-              environment: 'Preview',
-              description: `Vercel Preview for PR #${context.issue.number}`,
-              auto_merge: false,
-              required_contexts: []
-            });
-
-            core.setOutput('id', deployment.data.id);
-
-      - name: Mark deployment as in progress
-        uses: actions/github-script@v8
-        with:
-          script: |
-            await github.rest.repos.createDeploymentStatus({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              deployment_id: '${{ steps.deployment.outputs.id }}',
-              state: 'in_progress',
-              description: 'Deploying preview to Vercel...'
-            });
-
       - name: Checkout
         uses: actions/checkout@v5
 
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
@@ -77,56 +57,33 @@ jobs:
             --token="${{ secrets.VERCEL_TOKEN }}"
 
       - name: Build Vercel Project
-        run: |
-          vercel build \
-            --token="${{ secrets.VERCEL_TOKEN }}"
+        run: vercel build --token="${{ secrets.VERCEL_TOKEN }}"
 
       - name: Deploy Preview
         id: vercel
         run: |
-          URL=$(vercel deploy \
-            --prebuilt \
-            --token="${{ secrets.VERCEL_TOKEN }}")
-
+          URL=$(vercel deploy --prebuilt --token="${{ secrets.VERCEL_TOKEN }}")
           echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "Preview deployed: $URL" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Mark GitHub deployment successful
+      - name: Upsert Preview URL Comment
         uses: actions/github-script@v8
         with:
           script: |
-            await github.rest.repos.createDeploymentStatus({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              deployment_id: '${{ steps.deployment.outputs.id }}',
-              state: 'success',
-              environment_url: '${{ steps.vercel.outputs.url }}',
-              description: 'Preview successfully deployed to Vercel'
+            const marker = '<!-- vercel-preview-comment -->';
+            const body = `${marker}\n🚀 **Vercel Preview deployed!**\n\n🔗 ${{ steps.vercel.outputs.url }}`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
             });
+            const existing = comments.find((c) => c.body?.includes(marker));
 
-      - name: Comment Preview URL on PR
-        uses: actions/github-script@v8
-        with:
-          script: |
-            const url = '${{ steps.vercel.outputs.url }}';
-
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: `🚀 **Vercel Preview deployed!**
-
-            🔗 ${url}`
-            });
-
-      - name: Mark GitHub deployment failed
-        if: failure()
-        uses: actions/github-script@v8
-        with:
-          script: |
-            await github.rest.repos.createDeploymentStatus({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              deployment_id: '${{ steps.deployment.outputs.id }}',
-              state: 'failure',
-              description: 'Vercel preview deployment failed'
-            });
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }

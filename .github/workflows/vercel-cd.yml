@@ -4,115 +4,59 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
-  deployments: write
+
+# Never cancel an in-flight production deploy; queue the next one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 env:
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
 jobs:
+  ci:
+    name: Verify
+    uses: ./.github/workflows/ci.yml
+
   deploy:
     name: Production Deployment
+    needs: ci
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: Production
+      url: ${{ steps.vercel.outputs.url }}
 
     steps:
-      - name: Create GitHub deployment
-        id: deployment
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const deployment = await github.rest.repos.createDeployment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              ref: context.sha,
-              environment: 'Production',
-              description: 'Vercel production deployment',
-              auto_merge: false,
-              required_contexts: []
-            });
-
-            core.setOutput('id', deployment.data.id);
-
-      - name: Mark deployment as in progress
-        uses: actions/github-script@v7
-        with:
-          script: |
-            await github.rest.repos.createDeploymentStatus({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              deployment_id: '${{ steps.deployment.outputs.id }}',
-              state: 'in_progress',
-              description: 'Deploying to Vercel...'
-            });
-
       - name: Checkout
         uses: actions/checkout@v5
 
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      # This workflow doesn't wait for ci.yml, so gate the deploy here.
-      # `vercel build` below does the build.
-      - name: Typecheck and test
-        run: npm run typecheck && npm test
-
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
       - name: Pull Vercel Production Environment
-        run: |
-          vercel pull \
-            --yes \
-            --environment=production \
-            --token="${{ secrets.VERCEL_TOKEN }}"
+        run: vercel pull --yes --environment=production --token="${{ secrets.VERCEL_TOKEN }}"
 
       - name: Build Vercel Project
-        run: |
-          vercel build \
-            --prod \
-            --token="${{ secrets.VERCEL_TOKEN }}"
+        run: vercel build --prod --token="${{ secrets.VERCEL_TOKEN }}"
 
       - name: Deploy to Vercel
         id: vercel
         run: |
-          URL=$(vercel deploy \
-            --prebuilt \
-            --prod \
-            --token="${{ secrets.VERCEL_TOKEN }}")
-
+          URL=$(vercel deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}")
           echo "url=$URL" >> "$GITHUB_OUTPUT"
-
-      - name: Mark GitHub deployment successful
-        uses: actions/github-script@v7
-        with:
-          script: |
-            await github.rest.repos.createDeploymentStatus({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              deployment_id: '${{ steps.deployment.outputs.id }}',
-              state: 'success',
-              environment_url: '${{ steps.vercel.outputs.url }}',
-              description: 'Successfully deployed to Vercel'
-            });
-
-      - name: Mark GitHub deployment failed
-        if: failure()
-        uses: actions/github-script@v7
-        with:
-          script: |
-            await github.rest.repos.createDeploymentStatus({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              deployment_id: '${{ steps.deployment.outputs.id }}',
-              state: 'failure',
-              description: 'Vercel deployment failed'
-            });
+          echo "Production deployed: $URL" >> "$GITHUB_STEP_SUMMARY"

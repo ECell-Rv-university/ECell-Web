@@ -8,27 +8,24 @@ The repository is also configured to run on Cloudflare Workers through the OpenN
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on pushes and pull requests targeting `main`:
+`.github/workflows/ci.yml` runs on pull requests targeting `main` (and is reused by `vercel-cd.yml` on pushes to `main`). It uses Node from `.nvmrc` (Node 24) and runs four parallel checks:
 
-1. Check out the repository.
-2. Set up Node.js 24.
-3. Install with `npm ci`.
-4. Run `npm run typecheck`.
-5. Run `npm run lint`.
-6. Run the Vitest suite.
-7. Run `npm run build`.
+1. **Typecheck** — `npm run typecheck`
+2. **Lint** — `npm run lint -- --max-warnings=0`
+3. **Test** — `npm test`
+4. **Build** — `npm run build`
 
-A change should not be considered release-ready until these checks pass.
+A change should not be considered release-ready until all four checks pass.
 
 ## Pull-request previews
 
-`.github/workflows/pr-cd.yml` runs when a pull request to `main` is opened, synchronized, or reopened. It creates a GitHub deployment, installs dependencies, pulls Vercel preview settings, runs a Vercel build, deploys the prebuilt output, updates deployment status, and comments the preview URL on the pull request.
+`.github/workflows/pr-cd.yml` runs on same-repo pull requests to `main` (opened, synchronized, or reopened), cancelling superseded runs for the same PR. It uses the GitHub `Preview` environment, builds and deploys to Vercel, and updates a single preview-link comment on the pull request.
 
 Use the preview to review responsive layout, interactions, external links, metadata, event facts, and animation behavior before merge.
 
 ## Production
 
-`.github/workflows/vercel-cd.yml` runs on pushes to `main`. It runs the typecheck and tests first (it does not wait for `ci.yml`), then follows the Vercel pull/build/deploy flow with the Production environment and `--prod`, then reports deployment status to GitHub.
+`.github/workflows/vercel-cd.yml` runs on pushes to `main` (and supports manual `workflow_dispatch`). It calls `ci.yml` first so production deploys are gated on typecheck, lint, tests, and build, queues overlapping runs instead of cancelling in-flight deploys, and deploys to the GitHub `Production` environment with `vercel --prod`.
 
 Do not push directly to `main`. Merge a reviewed pull request after CI and preview validation.
 
