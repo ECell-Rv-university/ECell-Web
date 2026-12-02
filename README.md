@@ -315,6 +315,7 @@ npm run test:watch    # while you work
 | Workflow | When it runs | What it does |
 |---|---|---|
 | **CI** · `ci.yml` | Pull requests to `main` (and called by `vercel-cd.yml`) | Parallel `Typecheck`, `Lint` (zero warnings), `Test`, and `Build` on Node 24 |
+| **Secret Scan** · `secrets.yml` | All pushes and pull requests to `main` | Blocks committed `.env`/credential files and scans commits with TruffleHog |
 | **Preview** · `pr-cd.yml` | Same-repo pull requests to `main` | Deploys a Vercel preview and updates a single PR comment with the link |
 | **Production** · `vercel-cd.yml` | Pushes to `main` (or manual dispatch) | Runs full `ci.yml` first, then deploys to Vercel production |
 | **Cloudflare** | By hand | `npm run deploy`, see [`projectmd/DEPLOYMENT.md`](./projectmd/DEPLOYMENT.md) |
