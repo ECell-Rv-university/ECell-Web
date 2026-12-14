@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Archivo, Bebas_Neue, Fraunces, Inter } from "next/font/google";
+import { Anton, Archivo, Bebas_Neue, Caveat, Fraunces, Inter } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
@@ -42,6 +42,13 @@ const fraunces = Fraunces({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -277,7 +284,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${anton.variable} ${archivo.variable} ${bebasNeue.variable} ${fraunces.variable} ${inter.variable}`}
+        className={`${anton.variable} ${archivo.variable} ${bebasNeue.variable} ${caveat.variable} ${fraunces.variable} ${inter.variable}`}
         suppressHydrationWarning
       >
         <Script
