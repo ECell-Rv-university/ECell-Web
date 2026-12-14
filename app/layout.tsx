@@ -47,7 +47,6 @@ const inter = Inter({
 
 const caveat = Caveat({
   subsets: ["latin"],
-  weight: ["400", "500"],
   variable: "--font-caveat",
   display: "swap",
 });
