@@ -1,4 +1,4 @@
-/* Bottom bar: studio line, spinning "scroll to explore" badge, local time.
+/* Bottom bar: studio line, handwritten "(Scroll for more)" cue, local time.
    White + difference blending reads black on the white hero and flips to
    white wherever the ink blob passes underneath. */
 .hero__scroll-hint {
@@ -104,102 +104,72 @@
   }
 }
 
-.hero__scroll-badge {
+.hero__scroll-cue {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 112px;
-  height: 112px;
-  padding: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px 2px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 6px;
   background: transparent;
   color: inherit;
   cursor: pointer;
   pointer-events: auto;
+  transition: opacity 0.25s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.hero__scroll-badge:focus-visible {
+.hero__scroll-cue:focus-visible {
   outline: 1px solid currentColor;
   outline-offset: 6px;
 }
 
-.hero__scroll-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  animation: heroScrollSpin 14s linear infinite;
-}
-
-.hero__scroll-ring text {
-  fill: currentColor;
-  font-family: var(--font-archivo), sans-serif;
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.hero__scroll-core {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  overflow: hidden;
-  border-radius: 50%;
-  background: #ffffff;
-  color: #000000;
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+.hero__scroll-label {
+  font-family: var(--font-caveat), cursive;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .hero__scroll-arrow {
-  display: grid;
-  place-items: center;
-  animation: heroScrollDrop 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  display: block;
+  width: 20px;
+  height: 34px;
+  overflow: visible;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: heroScrollNudge 2.4s ease-in-out infinite;
+  }
 }
 
-.hero__scroll-badge:focus-visible .hero__scroll-core,
-.hero__scroll-badge:active .hero__scroll-core {
-  transform: scale(1.18);
+.hero__scroll-cue:focus-visible .hero__scroll-arrow,
+.hero__scroll-cue:active .hero__scroll-arrow {
+  transform: translateY(4px);
 }
 
 @media (hover: hover) {
-  .hero__scroll-badge:hover .hero__scroll-core {
-    transform: scale(1.18);
+  .hero__scroll-cue:hover {
+    opacity: 0.78;
   }
 
-  .hero__scroll-badge:hover .hero__scroll-ring {
-    animation-duration: 6s;
+  .hero__scroll-cue:hover .hero__scroll-arrow {
+    animation-play-state: paused;
+    transform: translateY(5px);
   }
 }
 
-@keyframes heroScrollSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Arrow falls in from above, rests, then drops out below. */
-@keyframes heroScrollDrop {
-  0% {
-    transform: translateY(-180%);
-  }
-  35%,
-  60% {
+@keyframes heroScrollNudge {
+  0%,
+  100% {
     transform: translateY(0);
   }
-  100% {
-    transform: translateY(180%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__scroll-ring,
-  .hero__scroll-arrow {
-    animation: none;
+  50% {
+    transform: translateY(5px);
   }
 }
 
@@ -224,18 +194,13 @@
     padding-left: 60px;
   }
 
-  .hero__scroll-badge {
-    width: 88px;
-    height: 88px;
+  .hero__scroll-label {
+    font-size: clamp(19px, 4.8vw, 24px);
   }
 
-  .hero__scroll-ring text {
-    font-size: 12px;
-  }
-
-  .hero__scroll-core {
-    width: 40px;
-    height: 40px;
+  .hero__scroll-arrow {
+    width: 17px;
+    height: 28px;
   }
 }
 
@@ -270,24 +235,23 @@
   }
 }
 
-/* Landscape phones and short windows: a smaller badge. */
+/* Landscape phones and short windows: a more compact cue. */
 @media (max-height: 560px) and (min-width: 569px) {
   .hero__scroll-hint {
     bottom: 10px;
   }
 
-  .hero__scroll-badge {
-    width: 76px;
-    height: 76px;
+  .hero__scroll-cue {
+    gap: 2px;
   }
 
-  .hero__scroll-ring text {
-    font-size: 13px;
+  .hero__scroll-label {
+    font-size: 20px;
   }
 
-  .hero__scroll-core {
-    width: 34px;
-    height: 34px;
+  .hero__scroll-arrow {
+    width: 16px;
+    height: 24px;
   }
 
   .hero__scroll-meta {
