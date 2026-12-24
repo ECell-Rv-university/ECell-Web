@@ -158,12 +158,6 @@ export const metadata: Metadata = {
       { url: "/apple-touch-icon.webp", sizes: "180x180", type: "image/webp" },
     ],
   },
-  manifest: "/manifest.webmanifest",
-  appleWebApp: {
-    capable: true,
-    title: "ECell RVU",
-    statusBarStyle: "black-translucent",
-  },
   category: "education",
 };
 
