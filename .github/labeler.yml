@@ -1,0 +1,64 @@
+# Automatic PR labels (actions/labeler@v5)
+# Labels are synced on PR open, push, and reopen based on changed files and branch name.
+
+frontend:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "app/*.{ts,tsx,css}"
+          - "app/!(api)/**"
+          - "src/components/**"
+          - "src/sections/**"
+          - "src/styles/**"
+          - "public/**"
+
+backend:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "app/api/**"
+          - "src/lib/**"
+          - "src/types/**"
+          - "src/utils/**"
+          - "wrangler.jsonc"
+
+content:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/content/**"
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "tests/**"
+          - "vitest.config.*"
+
+"ci/cd":
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**"
+          - "vercel.json"
+          - "release-please-config.json"
+          - ".release-please-manifest.json"
+          - "open-next.config.ts"
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "package.json"
+          - "package-lock.json"
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*.md"
+          - "projectmd/**"
+
+bug:
+  - head-branch:
+      - "^fix/"
+      - "^bugfix/"
+      - "^hotfix/"
+
+enhancement:
+  - head-branch:
+      - "^feat/"
+      - "^feature/"
