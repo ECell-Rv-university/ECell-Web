@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/ECell-Rv-university/ECell-Web/compare/v0.2.0...v0.2.1) (2026-12-24)
+
+
+### CI / CD
+
+* add automatic PR labeler workflow ([984a8ee](https://github.com/ECell-Rv-university/ECell-Web/commit/984a8ee6507c1c2501daa121a8c028953c6aca29))
+* add automatic PR labeler workflow ([78ad3d8](https://github.com/ECell-Rv-university/ECell-Web/commit/78ad3d8936a6ec0beaf474c3252c33a20872e984))
+
 ## [0.2.0](https://github.com/ECell-Rv-university/ECell-Web/compare/v0.1.0...v0.2.0) (2026-12-14)
 
 
